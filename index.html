@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f"><title>BÌNH AUTO FLOW AI STUDIO</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><b>BÌNH AUTO FLOW</b><small>AI VIDEO STUDIO</small></div></div>
+    <button class="new-project" id="newProject">＋ Dự án mới</button>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">⌂ <span>Tổng quan</span></button>
+      <button class="nav-item" data-view="script">✎ <span>AI viết kịch bản</span></button>
+      <button class="nav-item" data-view="characters">♙ <span>Khóa nhân vật</span></button>
+      <button class="nav-item" data-view="products">▣ <span>Khóa sản phẩm</span></button>
+      <button class="nav-item" data-view="storyboard">▤ <span>Phân cảnh / Storyboard</span></button>
+      <button class="nav-item" data-view="prompts">✧ <span>Prompt Studio</span></button>
+      <button class="nav-item" data-view="voice">♫ <span>Lời thoại & giọng đọc</span></button>
+      <button class="nav-item" data-view="video">▶ <span>Video Studio</span></button>
+      <button class="nav-item" data-view="projects">▣ <span>Quản lý dự án</span></button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Studio đang sẵn sàng <small>Phiên bản 1.0 · Web</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <div class="crumb">Không gian làm việc <span>/</span> <b id="pageName">Tổng quan</b></div>
+      <div class="top-actions"><span class="api-state" id="apiState">Gemini chưa kết nối</span><button class="btn btn-outline" id="settingsBtn">⚙ Cài đặt API</button></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="eyebrow">✦ AI-POWERED FILMMAKING WORKSPACE</div>
+        <h1>Biến ý tưởng thành<br><em>thế giới điện ảnh.</em></h1>
+        <p>Viết kịch bản, khóa nhân vật, tạo storyboard và chuẩn bị prompt sản xuất video trong một không gian duy nhất.</p>
+        <button class="btn btn-primary" data-goto="script">Bắt đầu sáng tạo <span>→</span></button>
+      </div>
+      <div class="section-heading"><div><h2>Trung tâm sản xuất</h2><p>Các công cụ chính trong quy trình làm phim AI</p></div><span class="chip">WORKSPACE</span></div>
+      <div class="feature-grid">
+        <article class="feature-card" data-open="script"><div class="feature-icon">✎</div><h3>AI viết kịch bản</h3><p>Phát triển ý tưởng thành kịch bản có cấu trúc.</p><span>MỞ CÔNG CỤ →</span></article>
+        <article class="feature-card" data-open="characters"><div class="feature-icon">♙</div><h3>Character Lock</h3><p>Lưu ngoại hình, trang phục và tính cách nhân vật.</p><span>MỞ CÔNG CỤ →</span></article>
+        <article class="feature-card" data-open="storyboard"><div class="feature-icon">▤</div><h3>Storyboard AI</h3><p>Chia câu chuyện thành các cảnh quay.</p><span>MỞ CÔNG CỤ →</span></article>
+        <article class="feature-card" data-open="prompts"><div class="feature-icon">✧</div><h3>Prompt Studio</h3><p>Tạo prompt nhất quán cho ảnh và video.</p><span>MỞ CÔNG CỤ →</span></article>
+      </div>
+      <div class="section-heading"><div><h2>Dự án gần đây</h2><p>Tiếp tục công việc đang thực hiện</p></div><button class="text-btn" data-goto="projects">Xem tất cả →</button></div>
+      <div id="recentProjects" class="project-list empty-state">Chưa có dự án. Hãy tạo dự án đầu tiên của bạn.</div>
+    </section>
+
+    <section class="view" id="view-script">
+      <div class="page-title"><div class="eyebrow">MODULE 01 · STORY DEVELOPMENT</div><h1>AI viết kịch bản</h1><p>Biến ý tưởng thô thành câu chuyện có mở đầu, cao trào và kết thúc.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field full">Tên dự án<input id="scriptTitle" placeholder="Ví dụ: Ông Bảy và chiếc đồng hồ kỳ lạ"></label>
+          <label class="field">Thể loại<select id="genre"><option>Phim ngắn</option><option>Hoạt hình hài</option><option>Điện ảnh hành động</option><option>Quảng cáo sản phẩm</option><option>Tài liệu / phóng sự</option><option>Fantasy / viễn tưởng</option></select></label>
+          <label class="field">Thời lượng dự kiến<select id="duration"><option>30–60 giây</option><option>1–3 phút</option><option>5–10 phút</option><option>15–30 phút</option></select></label>
+          <label class="field full">Ý tưởng / nội dung chính<textarea id="idea" rows="5" placeholder="Mô tả câu chuyện, nhân vật, bối cảnh, thông điệp..."></textarea></label>
+          <label class="field full">Yêu cầu phong cách<input id="style" placeholder="Ví dụ: cinematic, chân thực, ánh sáng điện ảnh, cảm xúc..."></label>
+        </div>
+        <div class="button-row"><button class="btn btn-primary" id="generateScript">✦ Tạo kịch bản bằng Gemini</button><button class="btn btn-outline" id="sampleScript">Dùng nội dung mẫu</button></div>
+        <div class="result-wrap"><div class="result-head"><b>KỊCH BẢN</b><button class="text-btn" id="copyScript">Sao chép</button></div><textarea id="scriptOutput" rows="14" placeholder="Kịch bản sẽ xuất hiện tại đây..."></textarea></div>
+        <button class="btn btn-secondary" id="saveScript">Lưu vào dự án</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-characters">
+      <div class="page-title"><div class="eyebrow">MODULE 02 · CONSISTENCY CONTROL</div><h1>Khóa nhân vật</h1><p>Tạo hồ sơ tham chiếu để giữ nhân vật nhất quán giữa các phân cảnh.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field">Tên nhân vật<input id="charName" placeholder="Ông Bảy"></label>
+          <label class="field">Vai trò<input id="charRole" placeholder="Nhân vật chính"></label>
+          <label class="field full">Mô tả ngoại hình<textarea id="charLook" rows="3" placeholder="Tuổi, gương mặt, tóc, vóc dáng, dấu hiệu nhận diện..."></textarea></label>
+          <label class="field full">Trang phục cố định<textarea id="charClothes" rows="2" placeholder="Mô tả trang phục cần giữ nguyên..."></textarea></label>
+          <label class="field full">Tính cách / giọng nói<textarea id="charPersonality" rows="2" placeholder="Tính cách, cách nói chuyện, biểu cảm..."></textarea></label>
+          <label class="field full">Ảnh tham chiếu<input id="charImage" type="file" accept="image/*"><small>Ảnh được giữ trong trình duyệt hiện tại; không tự tải lên máy chủ.</small></label>
+        </div>
+        <button class="btn btn-primary" id="addCharacter">＋ Lưu hồ sơ nhân vật</button>
+        <div id="characterList" class="saved-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-products">
+      <div class="page-title"><div class="eyebrow">MODULE 03 · PRODUCT CONSISTENCY</div><h1>Khóa sản phẩm</h1><p>Lưu thuộc tính nhận diện sản phẩm để prompt không tự ý thay đổi thiết kế.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field">Tên sản phẩm<input id="productName" placeholder="Tên sản phẩm"></label>
+          <label class="field">Mã / phiên bản<input id="productCode" placeholder="SKU hoặc phiên bản"></label>
+          <label class="field full">Mô tả hình dáng, màu sắc<textarea id="productLook" rows="3" placeholder="Kích thước tương đối, hình dáng, màu, chất liệu, logo..."></textarea></label>
+          <label class="field full">Chi tiết bắt buộc giữ nguyên<textarea id="productRules" rows="2" placeholder="Không đổi màu, không đổi logo, không biến dạng..."></textarea></label>
+        </div>
+        <button class="btn btn-primary" id="addProduct">＋ Lưu hồ sơ sản phẩm</button>
+        <div id="productList" class="saved-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-storyboard">
+      <div class="page-title"><div class="eyebrow">MODULE 04 · VISUAL PLANNING</div><h1>Storyboard / Phân cảnh</h1><p>Chuyển kịch bản thành danh sách cảnh quay có thể sản xuất.</p></div>
+      <div class="panel">
+        <label class="field">Dán kịch bản<textarea id="storyInput" rows="7" placeholder="Dán kịch bản vào đây..."></textarea></label>
+        <div class="form-grid compact">
+          <label class="field">Số cảnh mong muốn<select id="sceneCount"><option>5</option><option selected>8</option><option>10</option><option>15</option><option>20</option></select></label>
+          <label class="field">Tỷ lệ khung hình<select id="aspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></label>
+        </div>
+        <button class="btn btn-primary" id="generateScenes">✦ Phân tích và chia cảnh</button>
+        <div id="sceneList" class="scene-list"></div>
+        <button class="btn btn-secondary" id="saveScenes">Lưu storyboard</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-prompts">
+      <div class="page-title"><div class="eyebrow">MODULE 05 · PROMPT ENGINEERING</div><h1>Prompt Studio</h1><p>Tạo prompt ảnh/video có gắn quy tắc nhân vật và sản phẩm đã lưu.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field full">Mô tả cảnh<input id="promptScene" placeholder="Ví dụ: Ông Bảy bước vào khu chợ lúc bình minh..."></label>
+          <label class="field">Loại prompt<select id="promptType"><option>Text-to-Video</option><option>Text-to-Image</option><option>Image-to-Video</option></select></label>
+          <label class="field">Phong cách<select id="promptStyle"><option>Cinematic realism</option><option>3D animation</option><option>2D animation</option><option>Documentary</option><option>Commercial product film</option></select></label>
+          <label class="field full">Nhân vật áp dụng<select id="promptCharacter"><option value="">Không chọn</option></select></label>
+          <label class="field full">Sản phẩm áp dụng<select id="promptProduct"><option value="">Không chọn</option></select></label>
+          <label class="field full">Ghi chú máy quay / ánh sáng<input id="cameraNotes" placeholder="Close-up, dolly-in, golden hour, shallow depth of field..."></label>
+        </div>
+        <button class="btn btn-primary" id="buildPrompt">Tạo prompt</button>
+        <div class="result-wrap"><div class="result-head"><b>PROMPT SẢN XUẤT</b><button class="text-btn" id="copyPrompt">Sao chép</button></div><textarea id="promptOutput" rows="12" placeholder="Prompt sẽ được tạo tại đây..."></textarea></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-voice">
+      <div class="page-title"><div class="eyebrow">MODULE 06 · VOICE & DIALOGUE</div><h1>Lời thoại & giọng đọc</h1><p>Chuẩn bị lời dẫn, phân vai và xuất nội dung cho công cụ text-to-speech.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field">Người nói<input id="speaker" placeholder="MC nam / Nhân vật Ông Bảy"></label>
+          <label class="field">Phong cách giọng<select id="voiceStyle"><option>Nam – thời sự chuyên nghiệp</option><option>Nữ – thời sự chuyên nghiệp</option><option>Nam – kể chuyện ấm áp</option><option>Nữ – kể chuyện truyền cảm</option><option>Nhân vật hoạt hình vui nhộn</option></select></label>
+          <label class="field full">Nội dung lời thoại<textarea id="voiceText" rows="7" placeholder="Nhập lời thoại hoặc lời dẫn..."></textarea></label>
+        </div>
+        <div class="button-row"><button class="btn btn-primary" id="copyVoice">Sao chép lời thoại</button><button class="btn btn-outline" id="downloadVoice">Tải TXT</button></div>
+        <p class="hint">Module này chuẩn bị lời thoại và cấu hình giọng. Để tạo file âm thanh cần kết nối nhà cung cấp TTS có API.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-video">
+      <div class="page-title"><div class="eyebrow">MODULE 07 · VIDEO RENDER PIPELINE</div><h1>Video Studio</h1><p>Kết nối nhà cung cấp video AI để gửi prompt đi tạo video.</p></div>
+      <div class="notice"><b>Thông tin minh bạch</b><p>Phiên bản khởi tạo hiện có thể chuẩn bị prompt và cấu hình yêu cầu. Chưa có API video nào được cài sẵn, vì mỗi nhà cung cấp có endpoint, xác thực và chi phí riêng. Không có nút render giả.</p></div>
+      <div class="panel">
+        <div class="form-grid">
+          <label class="field">Nhà cung cấp<select id="videoProvider"><option value="custom">API tùy chỉnh</option><option value="runway">Runway (cần adapter phù hợp)</option><option value="kling">Kling (cần adapter phù hợp)</option><option value="other">Nhà cung cấp khác</option></select></label>
+          <label class="field">Tỷ lệ khung hình<select id="videoAspect"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
+          <label class="field full">API endpoint<input id="videoEndpoint" placeholder="https://... (endpoint do nhà cung cấp cấp)"></label>
+          <label class="field full">API key<input id="videoKey" type="password" placeholder="Chỉ dùng thử nghiệm; không lưu key thật trên website công khai"></label>
+          <label class="field full">Prompt video<textarea id="videoPrompt" rows="6" placeholder="Dán prompt từ Prompt Studio..."></textarea></label>
+        </div>
+        <button class="btn btn-primary" id="prepareVideo">Kiểm tra cấu hình & chuẩn bị yêu cầu</button>
+        <pre class="api-log" id="videoLog">Chưa gửi yêu cầu nào.</pre>
+      </div>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="page-title"><div class="eyebrow">WORKSPACE LIBRARY</div><h1>Quản lý dự án</h1><p>Dự án được lưu cục bộ trên trình duyệt thiết bị này.</p></div>
+      <div class="panel"><div class="button-row"><button class="btn btn-primary" id="createProject2">＋ Tạo dự án mới</button><button class="btn btn-outline" id="exportAll">Xuất dữ liệu dự án</button><label class="btn btn-outline file-button">Nhập dữ liệu<input type="file" id="importAll" accept="application/json"></label></div><div id="allProjects" class="project-list"></div></div>
+    </section>
+
+    <footer> BÌNH AUTO FLOW AI STUDIO <span>·</span> Công cụ hỗ trợ tiền kỳ sản xuất video AI</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="settingsModal">
+ <div class="modal">
+  <div class="modal-head"><div><div class="eyebrow">CONNECTION SETTINGS</div><h2>Kết nối Gemini API</h2></div><button class="icon-btn" id="closeSettings">✕</button></div>
+  <p>Nhập Gemini API key để bật tính năng viết kịch bản và chia cảnh bằng AI. Key chỉ được lưu trong localStorage của trình duyệt này.</p>
+  <label class="field">Gemini API key<input id="geminiKey" type="password" placeholder="AIza..."></label>
+  <label class="field">Model<input id="geminiModel" value="gemini-2.5-flash"></label>
+  <div class="modal-actions"><button class="btn btn-outline" id="clearKey">Xóa key</button><button class="btn btn-primary" id="saveSettings">Lưu kết nối</button></div>
+  <small class="warning">Không dùng cách lưu key phía trình duyệt cho website công khai hoặc dữ liệu nhạy cảm. Khi triển khai thật, hãy chuyển API call sang backend bảo mật.</small>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
